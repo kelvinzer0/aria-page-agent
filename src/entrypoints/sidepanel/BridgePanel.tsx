@@ -10,7 +10,7 @@ interface BridgeState {
 }
 
 export function BridgePanel() {
-  const DEFAULT_BRIDGE_URL = 'https://public-mcp-bridge.warunglakku.com'
+  const DEFAULT_BRIDGE_URL = ''
   const [bridgeUrl, setBridgeUrl] = useState(DEFAULT_BRIDGE_URL)
   const [scopeConfig, setScopeConfig] = useState('')
   const [state, setState] = useState<BridgeState>({ connected: false })
@@ -21,12 +21,7 @@ export function BridgePanel() {
   // Load bridgeUrl & scopeConfig from chrome.storage on mount
   useEffect(() => {
     chrome.storage.local.get(['bridgeUrl', 'scopeConfig'], (result) => {
-      let url = result.bridgeUrl
-      if (!url || url.includes('insidexofficial.workers.dev') || url.includes('public-llm-bridge')) {
-        url = DEFAULT_BRIDGE_URL
-        chrome.storage.local.set({ bridgeUrl: url, bridgeRoom: '' })
-      }
-      setBridgeUrl(url)
+      setBridgeUrl(result.bridgeUrl || '')
       if (result.scopeConfig) setScopeConfig(result.scopeConfig)
     })
   }, [])
@@ -117,7 +112,7 @@ export function BridgePanel() {
           type="text"
           value={bridgeUrl}
           onChange={e => setBridgeUrl(e.target.value)}
-          placeholder="https://public-mcp-bridge.warunglakku.com"
+          placeholder="https://your-bridge.example.com"
           disabled={state.connected}
           style={{
             width: '100%',

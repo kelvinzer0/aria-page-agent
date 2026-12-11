@@ -42,17 +42,12 @@ import { pushNetworkEntry, mapInitiatorType } from '../mcp/networkStore'
 let bridge: MCPBridgeClient | null = null
 
 // ─── Load saved config ───
-const DEFAULT_BRIDGE_URL = 'https://public-mcp-bridge.warunglakku.com'
+const DEFAULT_BRIDGE_URL = ''
 
 async function loadBridgeConfig(): Promise<BridgeConfig> {
   const result = await chrome.storage.local.get(['bridgeUrl', 'bridgeRoom'])
   let url = result.bridgeUrl || DEFAULT_BRIDGE_URL
   let room = result.bridgeRoom || ''
-  if (url.includes('insidexofficial.workers.dev') || url.includes('public-llm-bridge')) {
-    url = DEFAULT_BRIDGE_URL
-    room = ''
-    await chrome.storage.local.set({ bridgeUrl: url, bridgeRoom: '' })
-  }
   return {
     url,
     room,
